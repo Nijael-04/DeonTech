@@ -15,7 +15,7 @@ const BLOG_INFO = {
   publishDate: "Septiembre 2026",
   stats: {
     articlesCount: 4,
-    pillarsCount: 3,
+    pillarsCount: 8,
     authorsCount: 5
   }
 };
@@ -100,6 +100,36 @@ const PHILOSOPHICAL_PILLARS = [
     quote: "«Existe un orden objetivo donde lo vital y espiritual preside irrevocablemente sobre lo útil y placentero.»",
     thesis: "La rentabilidad es solo un medio instrumental operativo. La salud humana, la seguridad alimentaria y la equidad social son fines jerárquicamente superiores y no negociables.",
     badgeColor: "#f59e0b"
+  },
+  {
+    author: "John Stuart Mill",
+    concept: "Principio de utilidad",
+    quote: "Evalúa las consecuencias de una decisión para el bienestar de las personas afectadas.",
+    thesis: "En el caso AndesMed, el equipo sopesa el daño de encubrir el delito y el de interrumpir los tratamientos al denunciarlo."
+  },
+  {
+    author: "Jean-Jacques Rousseau",
+    concept: "Bien común",
+    quote: "Las reglas compartidas deben orientar la convivencia hacia el bien común.",
+    thesis: "El equipo aplica esta idea al proponer normas para reportar irregularidades y proteger la salud de los pacientes."
+  },
+  {
+    author: "Emmanuel Levinas",
+    concept: "El rostro del otro",
+    quote: "El encuentro con otra persona nos llama a responder por cómo le afectan nuestras decisiones.",
+    thesis: "El retrato de Pisac invita al equipo a reconocer la dignidad y las necesidades de los pequeños agricultores."
+  },
+  {
+    author: "Carol Gilligan",
+    concept: "Ética del cuidado",
+    quote: "La atención a las relaciones y necesidades concretas complementa la justicia.",
+    thesis: "El equipo considera las barreras de los pequeños agricultores al diseñar herramientas digitales y opciones de financiamiento."
+  },
+  {
+    author: "Nel Noddings",
+    concept: "Encuentro de cuidado",
+    quote: "Cuidar requiere prestar atención a la persona y escuchar lo que necesita.",
+    thesis: "El equipo se compromete a escuchar a los pequeños agricultores antes de proponer soluciones digitales, financieras o agronómicas."
   }
 ];
 
@@ -118,6 +148,46 @@ const BLOG_TAGS = [
   "Sostenibilidad ODS"
 ];
 
+const WORK_VIDEOS = new Map([
+  ["ac7", [{
+    id: "E1O4hjwNWWI",
+    url: "https://youtu.be/E1O4hjwNWWI",
+    title: "Podcast del dilema ético de AndesMed",
+    action: "Ver podcast"
+  }]],
+  ["ac8", [{
+    id: "yn1WCZ8fZZ0",
+    title: "Video de reacción y detección de errores",
+    action: "Ver video de reacción"
+  }]]
+]);
+
+const WORK_COVERS = new Map([
+  ["ac5", {
+    src: "assets/img/ac5-portada-podcast-dilema.jpg",
+    alt: "Un micrófono con un cable que se bifurca hacia un medicamento y un sobre de evidencias"
+  }],
+  ["ac6", {
+    src: "assets/img/ac6-portada-debate-kant-mill.jpg",
+    alt: "Dos micrófonos frente a una balanza, en alusión al debate entre Kant y Mill"
+  }],
+  ["ac7", {
+    src: "assets/img/WhatsApp%20Image%202026-11-26%20at%2019.27.58.jpeg",
+    alt: "AndesMed: ¿Denunciar o salvar? Un personaje entre una cruz médica y una balanza de justicia",
+    note: "Portada del podcast de AndesMed"
+  }],
+  ["ac8", {
+    src: "assets/img/WhatsApp%20Image%202026-11-26%20at%2019.27.57.jpeg",
+    alt: "Nuestro peor error ético: tres personajes frente a un micrófono",
+    note: "Portada del video de reacción"
+  }],
+  ["ac10", {
+    src: "assets/img/ac10-rostro-del-otro.jpg",
+    alt: "Retrato de un hombre andino con vestimenta tradicional de Pisac, Cusco",
+    note: "Fotografía seleccionada por el equipo para la Capa 1"
+  }]
+]);
+
 const INITIAL_TRABAJOS = [
   {
     id: "ac1",
@@ -134,7 +204,7 @@ const INITIAL_TRABAJOS = [
     status: "completed",
     featured: true,
     thumbnail: "assets/img/ac1-metafora-robot-salvaje.jpg",
-    pdfUrl: "trabajos/tica - Actividad colaborativa 1.pdf",
+    pdfUrl: "%C3%89tica-trabajos/%C3%89tica%20-%20Actividad%20colaborativa%201.pdf",
     tags: ["Aristóteles", "Telos", "Areté", "Eudaimonía", "Robot Salvaje", "Tecnología Humanista"],
     summary: "Reflexión filosófica inspirada en la película 'Robot Salvaje' (2024): cómo la tecnología puede redefinir su telos para adaptarse y cuidar la vida en lugar de imponer una lógica utilitaria destructiva.",
     leadParagraph: "En pleno siglo XXI, cuando la aceleración tecnológica amenaza con desbordar los límites ecológicos y humanos, surge una pregunta ineludible: ¿cuál es el verdadero fin (telos) de nuestras disciplinas profesionales? Inspirados en la travesía del robot ROZZUM 7134, planteamos un giro deontológico urgente.",
@@ -182,10 +252,10 @@ const INITIAL_TRABAJOS = [
     status: "completed",
     featured: false,
     thumbnail: "assets/img/ac2-rostros-vulnerables.jpg",
-    pdfUrl: "trabajos/tica - Actividad colaborativa 2.pdf",
+    pdfUrl: "%C3%89tica-trabajos/%C3%89tica%20-%20Actividad%20colaborativa%202.pdf",
     tags: ["Kant", "Dignidad Ontológica", "Bioética", "Poblaciones Vulnerables", "Brecha Digital", "Mypes", "Agricultura Familiar"],
-    summary: "Examen crítico de cuatro poblaciones vulnerables en el Perú frente a la digitalización y el mercado: adultos mayores, personas con discapacidad sensorial, Mypes desprotegidas y agricultores familiares.",
-    leadParagraph: "La innovación no ocurre en el vacío. Cuando una plataforma digital o una decisión comercial se implementa sin un marco deontológico riguroso, son las poblaciones históricamente excluidas las que pagan el costo de la exclusión y la precarización en nuestro país centralista.",
+    summary: "El mapa de responsabilidad ética identifica cuatro grupos afectados por las barreras digitales y económicas en el Perú: personas con discapacidad visual o auditiva, adultos mayores y usuarios con poca experiencia digital, micro y pequeños empresarios, y pequeños agricultores.",
+    leadParagraph: "¿Quién queda fuera cuando un trámite pasa a ser digital, un sistema de gestión cuesta demasiado o un agricultor carece de poder de negociación? El equipo analiza estas barreras desde la dignidad, la autonomía y la justicia.",
     theories: [
       {
         concept: "La persona como fin en sí mismo",
@@ -206,28 +276,28 @@ const INITIAL_TRABAJOS = [
     vulnerablePopulations: [
       {
         group: "Usuarios con discapacidades visuales y/o auditivas",
-        context: "En un ecosistema cada vez más digitalizado, miles de plataformas de banca y servicios públicos carecen de compatibilidad con lectores de pantalla o interfaces adaptativas, aislándolos de trámites elementales.",
-        principle: "Justicia y Autonomía: Se vulnera la igualdad de oportunidades y se les obliga a perder su independencia para tareas cotidianas."
+        context: "Los entornos digitales que carecen de opciones de accesibilidad dificultan que las personas con discapacidad visual o auditiva utilicen servicios y realicen tareas cotidianas.",
+        principle: "Justicia y autonomía. La accesibilidad favorece la igualdad de oportunidades y permite realizar tareas de manera independiente."
       },
       {
-        group: "Adultos mayores y analfabetos digitales",
-        context: "La eliminación forzosa de ventanillas físicas y la automatización bancaria sin soporte empático genera angustia, dependencia y exclusión patrimonial.",
-        principle: "Dignidad Ontológica: Se les trata de forma implícita como usuarios prescindibles, vulnerando su derecho al acceso digno."
+        group: "Adultos mayores y usuarios con poca experiencia digital",
+        context: "Al digitalizar trámites esenciales, quienes tienen poca experiencia con la tecnología o carecen de conectividad pueden quedar excluidos o depender de otras personas para realizarlos.",
+        principle: "Dignidad, autonomía y justicia. Los trámites esenciales deben estar al alcance de quienes tienen distintas habilidades digitales o limitaciones de conectividad."
       },
       {
-        group: "Micro y pequeñas empresas (Mypes) en transición",
-        context: "Herramientas de software corporativo con precios desorbitados y comisiones abusivas en pasarelas de pago concentran el mercado en conglomerados hegemónicos.",
-        principle: "Justicia Distributiva: La tecnología actúa como una barrera de entrada que confina a las Mypes a la informalidad desamparada."
+        group: "Micro y pequeños empresarios (Mypes) en transformación digital",
+        context: "Los sistemas de gestión y las pasarelas de pago con costos altos o de uso complejo dificultan que los pequeños negocios compitan e ingresen al mercado formal.",
+        principle: "Dignidad y justicia. El costo de la tecnología puede limitar las oportunidades de los pequeños negocios."
       },
       {
-        group: "Pequeños agricultores familiares",
-        context: "Expuestos a fluctuaciones despiadadas de precios por parte de intermediarios y monopolios agroquímicos, sin asistencia técnica accesible ni contratos equitativos.",
-        principle: "Dignidad Humana y Solidaridad: El mercado los reduce a insumos de subsistencia, despojándolos de soberanía económica."
+        group: "Pequeños agricultores",
+        context: "La falta de capital, tecnología y capacidad de negociación deja a los pequeños agricultores en desventaja ante intermediarios que les ofrecen precios bajos por sus cosechas.",
+        principle: "Dignidad y autonomía. Valorar su trabajo también implica respetar su capacidad de decidir sobre su producción."
       }
     ],
     details: {
       reference: "Nota. Elaboración propia.",
-      commitment: "Nos negamos a concebir a las personas de provincia y a los sectores vulnerables como meras variables de ajuste. Nuestro compromiso como profesionales es diseñar soluciones de software, gestión empresarial y agroecología que se adapten con empatía a la diversidad de realidades peruanas."
+      commitment: "Así como en Robot Salvaje la tecnología redefine su telos (propósito) para adaptarse a la vida, nos comprometemos a ejercer nuestras profesiones reconociendo a cada persona como un fin en sí mismo. Diseñaremos soluciones que respeten la dignidad de las personas con discapacidad, las personas de provincias y los pequeños emprendedores, y que se adapten con justicia a las distintas realidades del Perú."
     }
   },
   {
@@ -245,7 +315,7 @@ const INITIAL_TRABAJOS = [
     status: "completed",
     featured: false,
     thumbnail: "assets/img/ac3-jerarquia-valores.jpg",
-    pdfUrl: "trabajos/tica - Actividad colaborativa 3.pdf",
+    pdfUrl: "%C3%89tica-trabajos/%C3%89tica%20-%20Actividad%20colaborativa%203.pdf",
     tags: ["Max Scheler", "Axiología", "Jerarquía de Valores", "Tensión Ética", "Comercio Justo", "Salud Ocupacional"],
     summary: "Análisis axiológico bajo la escala de Max Scheler sobre el conflicto endémico en el Perú entre el rendimiento económico inmediato y la salud, el medio ambiente y la justicia social.",
     leadParagraph: "En el mundo empresarial y técnico a menudo se presume que 'lo que genera dinero es bueno'. La axiología de Max Scheler nos demuestra lo contrario: los valores económicos son meramente instrumentales y deben supeditarse a los valores vitales y espirituales superiores.",
@@ -315,7 +385,7 @@ const INITIAL_TRABAJOS = [
     status: "completed",
     featured: false,
     thumbnail: "assets/img/ac4-infografia-colaborativa.jpg",
-    pdfUrl: "trabajos/tica - Actividad colaborativa 4.pdf",
+    pdfUrl: "%C3%89tica-trabajos/%C3%89tica%20-%20Actividad%20colaborativa%204.pdf",
     tags: ["Honestidad Intelectual", "Falacias", "Posverdad", "Método Socrático", "Negligencias", "Acciones Positivas", "Mito de la Caverna"],
     summary: "Esta es la última pieza del Manifiesto de Identidad Ética. El equipo ya sabe hacia dónde va (AC1), a quiénes sirve (AC2) y desde qué valores opera (AC3). Ahora mira con honestidad intelectual el campo profesional real: identifica las fallas éticas que persisten en el ejercicio de la ingeniería, la agronomía y la economía en el Perú, nombra las falacias que las sostienen y propone acciones positivas concretas.",
     leadParagraph: "Sin un diagnóstico crítico y honesto, el Manifiesto sería solo aspiracional y no ético. Necesitamos mirar con valentía las sombras del ejercicio profesional —las negligencias que se normalizan, las falacias que las justifican— para poder comprometernos con acciones positivas reales que transformen la praxis en el Perú.",
@@ -374,106 +444,260 @@ const INITIAL_TRABAJOS = [
     }
   },
   {
-    id: "h1-manifiesto",
-    code: "MANIFIESTO",
-    title: "Manifiesto de Identidad Ética: La voz colectiva de DeonTech",
-    category: "Manifiesto Editorial",
-    publishDate: "Edición Especial (Semana 5)",
-    author: "Colectivo DeonTech",
-    authorRole: "Todas las disciplinas",
-    module: "Módulo 1 — Cierre Temático",
-    week: "Semana 5",
-    focusArea: "Integración Multidisciplinaria",
-    product: "Manifiesto Digital Integral de DeonTech",
-    status: "upcoming",
-    featured: false,
-    thumbnail: "",
-    pdfUrl: "",
-    tags: ["Manifiesto Ético", "Identidad", "Sustentación", "Portafolio Digital", "Compromiso Cívico"],
-    summary: "Documento fundacional que consolida los cuatro primeros ensayos de DeonTech en una declaración de principios deontológicos para la práctica profesional peruana.",
-    leadParagraph: "El Manifiesto de Identidad Ética unifica la voz de cinco futuros profesionales que rechazan la neutralidad moral de la técnica y asumen el compromiso de construir una sociedad justa, humana y sostenible.",
-    theories: [],
-    details: {
-      teamPurpose: "Hito editorial central que articula la totalidad de reflexiones del Módulo 1 en un manifiesto integral."
-    }
+    "id": "ac5",
+    "code": "AC5",
+    "title": "El dilema que nadie quiere nombrar: guion v.1 del podcast ético",
+    "category": "Dilemas Morales y Debate",
+    "publishDate": "Semana 6",
+    "author": "Equipo DeonTech",
+    "module": "Módulo 2 — Aspectos Básicos de la Moral",
+    "week": "Semana 6",
+    "product": "Guion v.1 y plan de producción del podcast",
+    "status": "completed",
+    "thumbnail": "",
+    "pdfUrl": "%C3%89tica-trabajos/%C3%89tica%20-%20Actividad%20colaborativa%205.pdf",
+    "tags": [
+      "Podcast",
+      "Kant",
+      "Autonomía",
+      "Dilema ético"
+    ],
+    "summary": "El primer guion de «El Código de la Medicina y el Veneno» presenta un caso ficticio. Un ingeniero descubre que una empresa peruana usa su operación de cannabis medicinal para encubrir el narcotráfico. Denunciar podría interrumpir el tratamiento de cientos de pacientes, incluida su madre. El equipo plantea dos posturas y organiza la producción del episodio.",
+    "leadParagraph": "Un ingeniero descubre un delito en su empresa. Si lo denuncia, su madre y otros pacientes podrían quedarse sin tratamiento. Así comienza el guion del podcast.",
+    "discussionQuestion": "¿Qué harías si denunciar un delito pusiera en riesgo el tratamiento de alguien a quien quieres?",
+    "theories": [
+      {
+        "concept": "Ética del deber",
+        "source": "Immanuel Kant · Fundamentación de la metafísica de las costumbres",
+        "application": "La primera postura pregunta si sería aceptable que todos ocultaran un delito grave para proteger a alguien cercano."
+      },
+      {
+        "concept": "Autonomía y heteronomía",
+        "source": "Sesión 6 · Kant",
+        "application": "El guion explora la tensión entre actuar por un principio moral y decidir bajo la presión del miedo y la preocupación por un familiar."
+      }
+    ],
+    "evidence": [
+      {
+        "title": "Guion inicial",
+        "description": "El equipo define el dilema, presenta dos posturas y cierra con una pregunta abierta para la audiencia."
+      },
+      {
+        "title": "Plan de producción",
+        "description": "La ficha asigna responsables para la grabación, la edición, la plataforma de publicación, la portada y la revisión del guion."
+      }
+    ]
   },
   {
-    id: "ac5-ac6",
-    code: "PODCAST",
-    title: "Dilemas morales en el ejercicio profesional: Guion y debate sonoro",
-    category: "Dilemas Morales y Debate",
-    publishDate: "Próxima edición (Semanas 6-7)",
-    author: "Equipo DeonTech",
-    authorRole: "Producción Radial y Guion",
-    module: "Módulo 2 — Dilemas Morales y Deontología",
-    week: "Semanas 6 y 7",
-    focusArea: "Dilemas Morales y Debate Profesional",
-    product: "Podcast argumentativo con roles profesionales",
-    status: "upcoming",
-    featured: false,
-    thumbnail: "",
-    pdfUrl: "",
-    tags: ["Podcast", "Dilema Ético", "Debate Moral", "Deliberación"],
-    summary: "Debate en audio sobre un dilema moral complejo que confronta los intereses económicos de la agroindustria con la salud comunitaria y la ética algorítmica.",
-    leadParagraph: "A través de la deliberación sonora, recreamos una mesa de conflicto ético entre ingenieros, economistas y agrónomos frente a una decisión empresarial límite.",
-    theories: [],
-    details: { teamPurpose: "Próxima fase de debate temático del proyecto." }
+    "id": "ac6",
+    "code": "AC6",
+    "title": "Kant vs. Mill en nuestro dilema: guion v.2 del podcast",
+    "category": "Dilemas Morales y Debate",
+    "publishDate": "Semana 7",
+    "author": "Equipo DeonTech",
+    "module": "Módulo 2 — Aspectos Básicos de la Moral",
+    "week": "Semana 7",
+    "product": "Guion v.2 y tabla comparativa de Kant y Mill",
+    "status": "completed",
+    "thumbnail": "",
+    "pdfUrl": "%C3%89tica-trabajos/%C3%89tica%20-%20Actividad%20colaborativa%206.pdf",
+    "tags": [
+      "Podcast",
+      "Kant",
+      "Mill",
+      "Utilitarismo",
+      "AndesMed"
+    ],
+    "summary": "La segunda versión convierte el caso ficticio de AndesMed en un diálogo dramatizado. Manuel presenta el argumento kantiano a favor de denunciar por deber. Gabriela aplica el utilitarismo de Mill para evaluar las consecuencias para pacientes, trabajadores y la sociedad. El equipo explora cómo denunciar y buscar a la vez la continuidad de los tratamientos.",
+    "leadParagraph": "El segundo guion pone a Kant y Mill frente a la decisión de Kevin: denunciar lo que encontró en AndesMed y afrontar las posibles consecuencias para los pacientes.",
+    "discussionQuestion": "¿Cómo cambiaría tu decisión si pudieras denunciar y, al mismo tiempo, ayudar a que los pacientes sigan recibiendo su tratamiento?",
+    "theories": [
+      {
+        "concept": "Imperativo categórico",
+        "source": "Immanuel Kant · Ética del deber",
+        "application": "Manuel plantea que el encubrimiento de un delito por afecto personal no puede convertirse en una regla universal."
+      },
+      {
+        "concept": "Principio de utilidad",
+        "source": "John Stuart Mill · El utilitarismo, capítulo 2",
+        "application": "Gabriela propone evaluar las consecuencias a corto y largo plazo, incluido el daño que puede causar tanto la interrupción de tratamientos como el encubrimiento."
+      }
+    ],
+    "evidence": [
+      {
+        "title": "Tabla comparativa",
+        "description": "La ficha explica qué entiende cada autor por actuar éticamente, cómo considera las consecuencias y qué límites enfrenta su postura en el caso."
+      },
+      {
+        "title": "Escena de presión",
+        "description": "El gerente pide silencio a Kevin y usa la continuidad del tratamiento de su madre para presionarlo. El equipo discute qué haría en su lugar."
+      }
+    ]
   },
   {
-    id: "ac7-ac9",
-    code: "ANÁLISIS",
-    title: "Video-reacción y contraste dialéctico: Deliberando entre pares",
-    category: "Pensamiento Crítico",
-    publishDate: "Próxima edición (Semanas 9-11)",
-    author: "Equipo DeonTech",
-    authorRole: "Análisis Audiovisual",
-    module: "Módulo 2 — Dilemas Morales y Deontología",
-    week: "Semanas 9 a 11",
-    focusArea: "Análisis Crítico y Deliberación Audiovisual",
-    product: "Video con análisis crítico de contrapartes",
-    status: "upcoming",
-    featured: false,
-    thumbnail: "",
-    pdfUrl: "",
-    tags: ["Video Reacción", "Pensamiento Crítico", "Audiovisual"],
-    summary: "Análisis dialéctico y contraste crítico entre equipos sobre visiones deontológicas aplicadas a situaciones de riesgo.",
-    leadParagraph: "La ética profesional se robustece en el diálogo abierto con posturas discrepantes. Analizamos argumentos y contraargumentos de equipos homólogos.",
-    theories: [],
-    details: { teamPurpose: "Próxima fase de profundización audiovisual." }
+    "id": "ac7",
+    "code": "AC7",
+    "title": "¿Qué reglas nos daríamos? Normas de conducta para nuestro dilema profesional",
+    "category": "Normas de Conducta Profesional",
+    "publishDate": "Semana 9",
+    "author": "Equipo DeonTech",
+    "module": "Módulo 3 — Aspectos Básicos de la Deontología Profesional",
+    "week": "Semana 9",
+    "product": "Matriz de normas de conducta y vacíos del podcast",
+    "status": "completed",
+    "thumbnail": "",
+    "pdfUrl": "%C3%89tica-trabajos/%C3%89tica%20-%20Actividad%20colaborativa%207.pdf",
+    "presentationUrl": "%C3%89tica-trabajos/%C3%89tica%20-%20Actividad%20colaborativa%207%20PPT.pptx",
+    "tags": [
+      "Normas de conducta",
+      "Contrato social",
+      "Rousseau",
+      "AndesMed"
+    ],
+    "summary": "El equipo propone cuatro normas para el caso de AndesMed. La matriz examina cómo notificar irregularidades, proteger la salud pública, actuar con integridad ante presiones y asegurar que los cambios en la distribución puedan auditarse. También identifica qué preguntas institucionales dejó abiertas el podcast.",
+    "leadParagraph": "¿Qué reglas ayudarían a un equipo profesional a actuar cuando descubre un delito y hay pacientes que dependen de la empresa? Esta actividad propone cuatro.",
+    "discussionQuestion": "¿Qué mecanismo debería tener una empresa para que un trabajador pueda reportar irregularidades bajo presión?",
+    "theories": [
+      {
+        "concept": "Normas legales, sociales y morales",
+        "source": "Sesión 9 · Tipos de normas",
+        "application": "La ficha clasifica las normas según su fundamento jurídico, su compromiso con la comunidad o el deber de conciencia del profesional."
+      },
+      {
+        "concept": "Profesión y cuerpo social",
+        "source": "Jean-Jacques Rousseau · El contrato social",
+        "application": "El equipo relaciona la responsabilidad profesional con el bien común y la protección de los pacientes."
+      }
+    ],
+    "evidence": [
+      {
+        "title": "Cuatro normas propuestas",
+        "description": "La matriz incluye notificación escrita, compromiso con la salud pública, objeción de conciencia y transparencia en la trazabilidad."
+      },
+      {
+        "title": "Vacíos del podcast",
+        "description": "El equipo destaca la falta de un canal formal de denuncia protegida y la necesidad de examinar la fiscalización y la responsabilidad institucional."
+      }
+    ]
   },
   {
-    id: "ac10-ac11",
-    code: "INFOGRAFÍA",
-    title: "Integridad académica, ética cívica y Objetivos de Desarrollo Sostenible",
-    category: "Ética Cívica y ODS",
-    publishDate: "Próxima edición (Semanas 13-14)",
-    author: "Equipo DeonTech",
-    authorRole: "Divulgación Visual",
-    module: "Módulo 3 — Ética Cívica y Sostenibilidad",
-    week: "Semanas 13 y 14",
-    focusArea: "Integridad Científica y Desarrollo Sostenible",
-    product: "Infografía de divulgación pública",
-    status: "upcoming",
-    featured: false,
-    thumbnail: "",
-    pdfUrl: "",
-    tags: ["Infografía", "Integridad", "Sostenibilidad", "ODS", "Cívica"],
-    summary: "Síntesis visual sobre prácticas anticorrupción, rigor científico y contribución ciudadana al cumplimiento de los ODS en el Perú.",
-    leadParagraph: "La ética no concluye en la oficina ni en el laboratorio; es una praxis cívica cotidiana orientada a la sostenibilidad y la transparencia pública.",
-    theories: [],
-    details: { teamPurpose: "Fase de cierre orientada a la ética cívica y los Objetivos de Desarrollo Sostenible." }
+    "id": "ac8",
+    "code": "AC8",
+    "title": "El código también tiene grietas: guion v.1 del video-reacción",
+    "category": "Deontología y Pensamiento Crítico",
+    "publishDate": "Semana 10",
+    "author": "Equipo DeonTech",
+    "module": "Módulo 3 — Aspectos Básicos de la Deontología Profesional",
+    "week": "Semana 10",
+    "product": "Guion v.1 del video-reacción",
+    "status": "completed",
+    "thumbnail": "",
+    "pdfUrl": "%C3%89tica-trabajos/%C3%89tica%20-%20Actividad%20colaborativa%208.pdf",
+    "presentationUrl": "%C3%89tica-trabajos/%C3%89tica%20-%20Actividad%20colaborativa%208%20PPT.pdf",
+    "tags": [
+      "Video-reacción",
+      "Código de Ética",
+      "Deontología",
+      "AndesMed"
+    ],
+    "summary": "El guion retoma los vacíos del podcast y revisa los incisos a y c del artículo 29 del Código de Ética del Colegio de Ingenieros del Perú. El equipo propone una denuncia técnica protegida y una medida de continuidad para los pacientes como respuestas al dilema ficticio de AndesMed.",
+    "leadParagraph": "El primer guion del video-reacción se pregunta cómo denunciar las irregularidades de AndesMed mientras se protege al profesional y a los pacientes.",
+    "discussionQuestion": "¿Qué debería especificar un código de ética para orientar al profesional cuando una denuncia pone en riesgo un servicio esencial?",
+    "theories": [
+      {
+        "concept": "Deber de informar",
+        "source": "Código de Ética del CIP · Artículo 29, inciso a",
+        "application": "El equipo propone acompañar el deber de informar con un mecanismo de denuncia protegida."
+      },
+      {
+        "concept": "Protección de la salud y el bienestar",
+        "source": "Código de Ética del CIP · Artículo 29, inciso c",
+        "application": "El guion aplica este deber al caso y plantea prever cómo continuar la atención durante una intervención."
+      }
+    ],
+    "evidence": [
+      {
+        "title": "Propuesta del equipo",
+        "description": "El guion plantea preservar la evidencia y solicitar medidas para dar continuidad a los tratamientos mientras se investiga el caso ficticio."
+      },
+      {
+        "title": "Formato del video",
+        "description": "El equipo propone combinar fragmentos del podcast, reacciones en recuadro y comentarios individuales a cámara."
+      }
+    ]
+  },
+  {
+    "id": "ac10",
+    "code": "AC10",
+    "title": "El rostro del otro: Capa 1 de la infografía de integridad y sostenibilidad",
+    "category": "Ética del Cuidado y Sostenibilidad",
+    "publishDate": "Semana 13",
+    "author": "Equipo DeonTech",
+    "module": "Módulo 4 - Desempeño Profesional y Conciencia Ecológica",
+    "week": "Semana 13",
+    "product": "Capa 1 de la infografía de integridad y sostenibilidad",
+    "status": "completed",
+    "pdfUrl": "%C3%89tica-trabajos/%C3%89tica%20-%20Actividad%20colaborativa%2010.pdf",
+    "tags": ["Ética del cuidado", "Pequeños agricultores", "Integridad y sostenibilidad"],
+    "summary": "La primera capa de la infografía recupera a los pequeños agricultores del Perú, identificados en la Actividad 2. El equipo eligió el retrato de un hombre de Pisac, Cusco, para reflexionar sobre barreras que afectan a los productores rurales, como la intermediación abusiva, el acceso limitado al financiamiento y las plataformas digitales que ignoran su realidad.",
+    "leadParagraph": "El equipo parte de un retrato de Pisac para preguntarse qué responsabilidad tienen sus profesiones con los pequeños agricultores del Perú.",
+    "discussionQuestion": "¿Qué cambiaría en un proyecto profesional si escucháramos a los pequeños agricultores antes de diseñarlo?",
+    "details": {
+      "commitment": "Escuchar a los pequeños agricultores antes de diseñar soluciones y poner a su servicio software accesible, modelos financieros justos y prácticas agronómicas sostenibles."
+    },
+    "theories": [
+      {
+        "concept": "El rostro del otro",
+        "source": "Emmanuel Levinas · Ética e infinito",
+        "application": "El retrato invita a reconocer la dignidad de la persona afectada y a preguntarse qué responsabilidad tenemos hacia ella."
+      },
+      {
+        "concept": "Ética del cuidado y de la justicia",
+        "source": "Carol Gilligan · La ética del cuidado",
+        "application": "El equipo complementa los criterios de justicia con atención a las relaciones y necesidades concretas de los agricultores."
+      },
+      {
+        "concept": "El encuentro de cuidado",
+        "source": "Nel Noddings · Caring: A Relational Approach to Ethics and Moral Education",
+        "application": "El equipo propone escuchar a los productores y tener en cuenta sus necesidades al diseñar software, opciones de financiamiento y prácticas agrícolas."
+      }
+    ],
+    "evidence": [
+      {
+        "title": "Retrato y población representada",
+        "description": "La ficha explica por qué se eligió un retrato de Pisac para representar con dignidad a los pequeños agricultores del Perú."
+      },
+      {
+        "title": "Diseño de la primera capa",
+        "description": "La propuesta ubica el retrato junto al compromiso de cuidado y reserva la otra mitad del lienzo para la segunda capa."
+      }
+    ]
   }
 ];
 
 // Helper para persistencia local: carga los trabajos guardados o los iniciales
 function loadTrabajos() {
   try {
-    const saved = localStorage.getItem("deontech_magazine_articles_v6");
+    const saved = localStorage.getItem("deontech_magazine_articles_v7");
     if (saved) {
       const parsed = JSON.parse(saved);
       if (Array.isArray(parsed) && parsed.length > 0) {
-        return parsed;
+        return INITIAL_TRABAJOS.map(work => work.id === "ac2" ? work : ({ ...work, ...parsed.find(savedWork => savedWork?.id === work.id), pdfUrl: work.pdfUrl }));
       }
+    }
+    const previous = JSON.parse(localStorage.getItem("deontech_magazine_articles_v6") || "null");
+    if (Array.isArray(previous) && previous.length > 0) {
+      const savedById = new Map(previous.map(work => [work.id, work]));
+      savedById.delete("ac5-ac6");
+      savedById.delete("ac7-ac9");
+
+      const migrated = INITIAL_TRABAJOS.map(work => {
+        const savedWork = savedById.get(work.id);
+        savedById.delete(work.id);
+        return work.id === "ac2" ? work : { ...work, ...savedWork, pdfUrl: work.pdfUrl };
+      });
+      saveTrabajos(migrated);
+      return migrated;
     }
     // Limpieza de claves anteriores
     localStorage.removeItem("deontech_magazine_articles_v5");
@@ -490,7 +714,7 @@ function loadTrabajos() {
 // Helper para guardar en localStorage
 function saveTrabajos(trabajos) {
   try {
-    localStorage.setItem("deontech_magazine_articles_v6", JSON.stringify(trabajos));
+    localStorage.setItem("deontech_magazine_articles_v7", JSON.stringify(trabajos));
   } catch (e) {
     console.error("Error al guardar en localStorage:", e);
   }
@@ -498,6 +722,7 @@ function saveTrabajos(trabajos) {
 
 // Helper para restablecer datos originales
 function resetTrabajos() {
+  localStorage.removeItem("deontech_magazine_articles_v7");
   localStorage.removeItem("deontech_magazine_articles_v6");
   localStorage.removeItem("deontech_magazine_articles_v5");
   localStorage.removeItem("deontech_magazine_articles_v4");

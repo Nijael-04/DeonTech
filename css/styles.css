@@ -1004,6 +1004,13 @@ img {
   font-weight: 500;
 }
 
+.post-video-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
 .post-card-footer {
   display: flex;
   align-items: center;
@@ -1133,17 +1140,35 @@ img {
 }
 
 /* Widget: Píldoras Filosóficas */
-.pillar-mini-list {
+.pillar-mini-list,
+.pillar-mini-group {
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
+.pillar-mini-list {
+  overflow-y: auto;
+  margin-inline-end: -12px;
+  padding-inline-end: 4px;
+}
+
+.pillar-mini-list::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+}
+
+.pillar-mini-group {
+  flex-shrink: 0;
+}
+
 .pillar-mini-card {
+  flex-shrink: 0;
   background: #f8fafc;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   padding: 14px;
+  font: inherit;
+  text-align: start;
   transition: var(--transition-fast);
   cursor: pointer;
 }
@@ -1153,6 +1178,11 @@ img {
   border-color: var(--accent-orange);
   box-shadow: 0 4px 14px rgba(249, 115, 22, 0.12);
   transform: translateY(-2px);
+}
+
+.pillar-mini-card:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: -2px;
 }
 
 .pillar-mini-head {
@@ -1176,6 +1206,7 @@ img {
 }
 
 .pillar-quote {
+  display: block;
   font-size: 0.82rem;
   color: var(--text-muted);
   font-style: italic;
@@ -1388,6 +1419,17 @@ img {
   object-fit: cover;
 }
 
+#reader-media-container.has-editorial-cover .reader-hero-media {
+  background: #f1f5f9;
+}
+
+#reader-media-container.has-editorial-cover .reader-hero-media img {
+  display: block;
+  height: auto;
+  max-height: 400px;
+  object-fit: contain;
+}
+
 .reader-media-caption {
   font-size: 0.82rem;
   color: var(--text-dim);
@@ -1558,6 +1600,42 @@ img {
 
 .custom-table tr:last-child td {
   border-bottom: none;
+}
+
+.reader-videos {
+  margin-top: 24px;
+}
+
+.reader-videos h3 {
+  font-family: var(--font-heading);
+  color: var(--text-main);
+  margin-bottom: 12px;
+}
+
+.reader-video-list {
+  display: grid;
+  gap: 16px;
+}
+
+.reader-video {
+  padding: 16px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.reader-video h4 {
+  font-family: var(--font-heading);
+  color: var(--text-main);
+  margin-bottom: 10px;
+}
+
+.reader-video iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: var(--radius-md);
+  margin-bottom: 10px;
 }
 
 /* Reader Footer */

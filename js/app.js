@@ -40,15 +40,27 @@ function renderSidebarWidgets() {
   // 2. Píldoras Filosóficas
   const pillarsBox = document.getElementById('sidebar-pillars');
   if (pillarsBox && typeof PHILOSOPHICAL_PILLARS !== 'undefined') {
-    pillarsBox.innerHTML = PHILOSOPHICAL_PILLARS.map(p => `
-      <div class="pillar-mini-card" onclick="openPillarModal('${p.author}')" title="Ver marco conceptual de ${p.author}">
-        <div class="pillar-mini-head">
+    const cards = PHILOSOPHICAL_PILLARS.map(p => `
+      <button type="button" class="pillar-mini-card" onclick="openPillarModal('${p.author}')" title="Ver marco conceptual de ${p.author}">
+        <span class="pillar-mini-head">
           <span class="pillar-author">${p.author}</span>
           <span class="pillar-tag">${p.concept}</span>
-        </div>
-        <p class="pillar-quote">${p.quote}</p>
-      </div>
-    `).join('');
+        </span>
+        <span class="pillar-quote">${p.quote}</span>
+      </button>
+    `);
+    pillarsBox.innerHTML = `
+      <div class="pillar-mini-group">${cards.slice(0, 3).join('')}</div>
+      ${cards.slice(3).join('')}
+    `;
+
+    // La altura visible sigue la de las tres tarjetas originales cuando cambia el ancho.
+    const firstPillars = pillarsBox.querySelector('.pillar-mini-group');
+    const fitPillars = () => {
+      pillarsBox.style.maxHeight = `${firstPillars.getBoundingClientRect().height}px`;
+    };
+    fitPillars();
+    new ResizeObserver(fitPillars).observe(firstPillars);
   }
 }
 
@@ -202,6 +214,7 @@ function renderWorks() {
     const query = searchQuery.toLowerCase().trim();
     const matchesQuery = !query ||
       work.title.toLowerCase().includes(query) ||
+      (work.code && work.code.toLowerCase().includes(query)) ||
       work.summary.toLowerCase().includes(query) ||
       (work.author && work.author.toLowerCase().includes(query)) ||
       (work.tags && work.tags.some(t => t.toLowerCase().includes(query)));
@@ -223,6 +236,8 @@ function renderWorks() {
   }
 
   container.innerHTML = filtered.map(work => {
+    const videos = WORK_VIDEOS.get(work.id) || [];
+    const videoLinks = videos.map(video => renderVideoLink(video, video.action)).join('');
     let statusBadge = '';
     if (work.status === 'completed') {
       statusBadge = `<span class="post-status-badge status-completed">Publicado</span>`;
@@ -238,9 +253,12 @@ function renderWorks() {
       ? 'Nota. The Wild Robot (Sanders, 2024)'
       : 'Nota. Elaboración propia';
 
-    const mediaHtml = work.thumbnail ? `
-      <img src="${work.thumbnail}" alt="${work.title}" loading="lazy">
-      <span class="post-card-apa-tag">${apaTag}</span>
+    const cover = WORK_COVERS.get(work.id);
+    const thumbnail = cover?.src || work.thumbnail;
+    const coverNote = cover ? cover.note || 'Ilustración editorial' : apaTag;
+    const mediaHtml = thumbnail ? `
+      <img src="${thumbnail}" alt="${cover?.alt || work.title}" loading="lazy">
+      <span class="post-card-apa-tag">${coverNote}</span>
     ` : `
       <div class="post-card-placeholder">
         <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -268,8 +286,6 @@ function renderWorks() {
         <div class="post-card-body">
           <div class="post-card-header">
             <div class="post-card-meta">
-              <span>📅 ${work.publishDate || 'Septiembre 2026'}</span>
-              <span>•</span>
               <span style="color: var(--accent-orange); font-weight: 600;">${work.category || 'Filosofía Práctica'}</span>
             </div>
 
@@ -286,6 +302,7 @@ function renderWorks() {
             <div class="post-card-tags">
               ${tagsHtml}
             </div>
+            ${videoLinks ? `<div class="post-video-links">${videoLinks}</div>` : ''}
           </div>
 
           <div class="post-card-footer">
@@ -328,6 +345,33 @@ function updateCounters() {
   if (countUp) countUp.textContent = upcomingCount;
 }
 
+function renderVideoLink(video, label) {
+  return `
+    <a href="${video.url || `https://www.youtube.com/watch?v=${video.id}`}" target="_blank" rel="noopener"
+      class="btn btn-secondary btn-sm" aria-label="${label}: ${video.title}">
+      ${label}
+    </a>
+  `;
+}
+
+function renderReaderVideos(workId) {
+  const section = document.getElementById('reader-videos');
+  const videos = WORK_VIDEOS.get(workId) || [];
+  const canEmbed = window.location.protocol === 'https:' || window.location.protocol === 'http:';
+
+  section.hidden = videos.length === 0;
+  section.querySelector('.reader-video-list').innerHTML = videos.map(video => `
+    <article class="reader-video">
+      <h4>${video.title}</h4>
+      ${canEmbed ? `
+        <iframe src="https://www.youtube-nocookie.com/embed/${video.id}" title="${video.title}"
+          loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      ` : ''}
+      ${renderVideoLink(video, 'Abrir en YouTube')}
+    </article>
+  `).join('');
+}
+
 /**
  * Abre el Lector Inmersivo de Artículos (Full-Screen / Reader Mode)
  */
@@ -341,7 +385,6 @@ function openArticleReader(workId) {
   // Llenar metadatos y encabezado
   document.getElementById('reader-title').textContent = work.title;
   document.getElementById('reader-category').textContent = work.category || 'Filosofía Práctica';
-  document.getElementById('reader-publish-date').textContent = work.publishDate || 'Septiembre 2026';
   document.getElementById('reader-lead').textContent = work.leadParagraph || work.summary;
   document.getElementById('reader-author-name').textContent = work.author || 'Equipo Editorial DeonTech';
   document.getElementById('reader-author-role').textContent = (work.authorRole ? `${work.authorRole} · ` : '') + 'Universidad Científica del Sur (HUM-010)';
@@ -350,11 +393,16 @@ function openArticleReader(workId) {
   const mediaWrap = document.getElementById('reader-media-container');
   const heroImg = document.getElementById('reader-hero-img');
   const captionEl = document.getElementById('reader-img-caption');
-  if (work.thumbnail) {
+  const cover = WORK_COVERS.get(work.id);
+  const thumbnail = cover?.src || work.thumbnail;
+  mediaWrap.classList.toggle('has-editorial-cover', Boolean(cover));
+  if (thumbnail) {
     mediaWrap.style.display = 'block';
-    heroImg.src = work.thumbnail;
-    heroImg.alt = work.title;
-    if (work.id === 'ac1') {
+    heroImg.src = thumbnail;
+    heroImg.alt = cover?.alt || work.title;
+    if (cover) {
+      captionEl.textContent = cover.note || 'Ilustración editorial generada con IA.';
+    } else if (work.id === 'ac1') {
       captionEl.innerHTML = '<strong>Nota.</strong> De la película <em>The Wild Robot</em> (Sanders, 2024), DreamWorks Animation.';
     } else {
       captionEl.innerHTML = '<strong>Nota.</strong> Elaboración propia.';
@@ -387,7 +435,10 @@ function openArticleReader(workId) {
   // Cita destacada (Pull Quote)
   const pullQuote = document.getElementById('reader-pull-quote');
   const pullCite = document.getElementById('reader-pull-quote-cite');
-  if (work.id === 'ac1') {
+  if (work.discussionQuestion) {
+    pullQuote.textContent = work.discussionQuestion;
+    pullCite.textContent = "Pregunta para el debate";
+  } else if (work.id === 'ac1') {
     pullQuote.textContent = "«La tecnología redefine su telos para adaptarse a la vida y no imponerse a esta. Asumimos el deber ético de concebir a la persona como fin en sí misma.»";
     pullCite.textContent = "— Colectivo DeonTech (Inspirado en Robot Salvaje, 2024)";
   } else if (work.id === 'ac2') {
@@ -561,11 +612,22 @@ function openArticleReader(workId) {
         ` : ''}
       </div>
     `;
+  } else if (work.evidence?.length) {
+    evidenceBox.innerHTML = `
+      <div style="display: flex; flex-direction: column; gap: 14px;">
+        ${work.evidence.map(item => `
+          <div class="theory-card">
+            <h4 class="theory-concept">${item.title}</h4>
+            <p class="theory-app">${item.description}</p>
+          </div>
+        `).join('')}
+      </div>
+    `;
   } else {
     evidenceBox.innerHTML = `
       <div style="padding: 24px; background: #f8fafc; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
         <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.7;">
-          Este artículo se encuentra en proceso editorial o corresponde a un hito reflexivo. Puedes consultar el archivo PDF adjunto para revisar las evidencias y esquemas de trabajo originales.
+          Los materiales de esta actividad se incorporarán cuando estén disponibles.
         </p>
       </div>
     `;
@@ -579,6 +641,16 @@ function openArticleReader(workId) {
   } else {
     pdfBtn.style.display = 'none';
   }
+
+  const presentationBtn = document.getElementById('reader-presentation-link');
+  presentationBtn.style.display = work.presentationUrl ? 'inline-flex' : 'none';
+  if (work.presentationUrl) {
+    presentationBtn.href = work.presentationUrl;
+  } else {
+    presentationBtn.removeAttribute('href');
+  }
+
+  renderReaderVideos(work.id);
 
   // Resetear pestañas del lector
   resetReaderTabs();
@@ -595,6 +667,7 @@ function closeArticleReader() {
   modal.classList.remove('open');
   modal.setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
+  renderReaderVideos();
 }
 
 function resetReaderTabs() {
