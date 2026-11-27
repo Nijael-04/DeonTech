@@ -185,6 +185,11 @@ const WORK_COVERS = new Map([
     src: "assets/img/ac10-rostro-del-otro.jpg",
     alt: "Retrato de un hombre andino con vestimenta tradicional de Pisac, Cusco",
     note: "Fotografía seleccionada por el equipo para la Capa 1"
+  }],
+  ["ac11", {
+    src: "assets/img/ac11-valle-de-lurin.jpg",
+    alt: "Dos generaciones de agricultores junto a una acequia en Lurín, con un centro de datos al fondo",
+    note: "Ilustración generada con Gemini para la Capa 2"
   }]
 ]);
 
@@ -670,6 +675,53 @@ const INITIAL_TRABAJOS = [
       {
         "title": "Diseño de la primera capa",
         "description": "La propuesta ubica el retrato junto al compromiso de cuidado y reserva la otra mitad del lienzo para la segunda capa."
+      }
+    ]
+  },
+  {
+    id: "ac11",
+    code: "AC11",
+    title: "El rostro del otro y la huella del futuro: Capa 2 de la infografía",
+    category: "Ecoética y Responsabilidad Generacional",
+    publishDate: "Semana 14",
+    author: "Equipo DeonTech",
+    module: "Módulo 4 — Desempeño Profesional y Conciencia Ecológica",
+    week: "Semana 14",
+    product: "Infografía de integridad y sostenibilidad",
+    status: "completed",
+    pdfUrl: "%C3%89tica-trabajos/%C3%89tica%20-%20Actividad%20colaborativa%2011.pdf",
+    infographic: {
+      url: "%C3%89tica-trabajos/%C3%89tica%20-%20Actividad%20colaborativa%2011%20-%20Infograf%C3%ADa.pdf",
+      preview: "assets/img/ac11-infografia-integridad.jpg",
+      alt: "Infografía de dos capas: ética del cuidado hacia los pequeños agricultores y responsabilidad con las generaciones futuras en el valle de Lurín"
+    },
+    tags: ["Ecoética", "Justicia hídrica", "Generaciones futuras", "IA generativa"],
+    leadParagraph: "La Capa 2 retoma la reflexión sobre los pequeños agricultores y se pregunta cómo el diseño de infraestructura digital puede cuidar el agua del valle de Lurín.",
+    summary: "La infografía reúne el cuidado de los pequeños agricultores, trabajado en la Actividad 10, con la responsabilidad por el futuro. El equipo analiza la tensión entre el agua que necesita la agricultura en el valle de Lurín y la que puede requerir el enfriamiento de los centros de datos. La ilustración generada con IA pone esa tensión en escena y acompaña el compromiso del equipo con la eficiencia hídrica y la justicia socioambiental.",
+    discussionQuestion: "¿Qué condiciones debería cumplir un centro de datos en Lurín para cuidar el acceso al agua de los agricultores de hoy y de las generaciones futuras?",
+    details: {
+      commitment: "Diseñar tecnologías que usen el agua de forma eficiente, promover agronegocios de bajo impacto y considerar las necesidades de las comunidades en las decisiones sobre infraestructura digital."
+    },
+    theories: [
+      {
+        concept: "Imperativo categórico ecológico",
+        source: "Hans Jonas · El principio de responsabilidad",
+        application: "Evaluar cómo las decisiones sobre consumo de agua y energía afectan la posibilidad de que las generaciones futuras también puedan habitar y cultivar el valle."
+      },
+      {
+        concept: "Ecoética y justicia socioambiental",
+        source: "Enrique Leff · Manifiesto por la Vida",
+        application: "Considerar a la vez el cuidado de la cuenca y el acceso al agua de los agricultores que dependen de ella."
+      }
+    ],
+    evidence: [
+      {
+        title: "El agua en el valle de Lurín",
+        description: "El trabajo relaciona la demanda de enfriamiento de los centros de datos con el uso de pozos y acequias por parte de los pequeños agricultores."
+      },
+      {
+        title: "La ilustración de la Capa 2",
+        description: "El equipo usó Gemini para representar a dos generaciones de agricultores junto a una acequia, con un centro de datos al fondo. El PDF del trabajo incluye el prompt empleado."
       }
     ]
   }

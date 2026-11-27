@@ -238,6 +238,9 @@ function renderWorks() {
   container.innerHTML = filtered.map(work => {
     const videos = WORK_VIDEOS.get(work.id) || [];
     const videoLinks = videos.map(video => renderVideoLink(video, video.action)).join('');
+    const infographicLink = work.infographic ? `
+      <a href="${work.infographic.url}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Ver infografía</a>
+    ` : '';
     let statusBadge = '';
     if (work.status === 'completed') {
       statusBadge = `<span class="post-status-badge status-completed">Publicado</span>`;
@@ -302,7 +305,7 @@ function renderWorks() {
             <div class="post-card-tags">
               ${tagsHtml}
             </div>
-            ${videoLinks ? `<div class="post-video-links">${videoLinks}</div>` : ''}
+            ${videoLinks || infographicLink ? `<div class="post-resource-links">${videoLinks}${infographicLink}</div>` : ''}
           </div>
 
           <div class="post-card-footer">
@@ -612,10 +615,17 @@ function openArticleReader(workId) {
         ` : ''}
       </div>
     `;
-  } else if (work.evidence?.length) {
+  } else if (work.evidence?.length || work.infographic) {
     evidenceBox.innerHTML = `
       <div style="display: flex; flex-direction: column; gap: 14px;">
-        ${work.evidence.map(item => `
+        ${work.infographic ? `
+          <figure class="reader-infographic">
+            <a href="${work.infographic.url}" target="_blank" rel="noopener" aria-label="Abrir la infografía completa en PDF">
+              <img src="${work.infographic.preview}" alt="${work.infographic.alt}" loading="lazy">
+            </a>
+          </figure>
+        ` : ''}
+        ${(work.evidence || []).map(item => `
           <div class="theory-card">
             <h4 class="theory-concept">${item.title}</h4>
             <p class="theory-app">${item.description}</p>
@@ -648,6 +658,14 @@ function openArticleReader(workId) {
     presentationBtn.href = work.presentationUrl;
   } else {
     presentationBtn.removeAttribute('href');
+  }
+
+  const infographicBtn = document.getElementById('reader-infographic-link');
+  infographicBtn.style.display = work.infographic ? 'inline-flex' : 'none';
+  if (work.infographic) {
+    infographicBtn.href = work.infographic.url;
+  } else {
+    infographicBtn.removeAttribute('href');
   }
 
   renderReaderVideos(work.id);

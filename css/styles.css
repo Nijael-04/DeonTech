@@ -1004,7 +1004,7 @@ img {
   font-weight: 500;
 }
 
-.post-video-links {
+.post-resource-links {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
@@ -1636,6 +1636,19 @@ img {
   border: 0;
   border-radius: var(--radius-md);
   margin-bottom: 10px;
+}
+
+.reader-infographic {
+  margin: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.reader-infographic img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 /* Reader Footer */
